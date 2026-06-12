@@ -1,0 +1,297 @@
+/* ================================================
+   苹果风格全局样式 — 智安充电卫士 Web 端
+   ================================================ */
+
+/* Apple System Font Stack */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================
+   CSS 变量
+   ================================================ */
+:root {
+  /* 主色调 */
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-light: #e8f4fd;
+
+  /* 状态色 */
+  --apple-green: #34c759;
+  --apple-green-light: #d4f8d4;
+  --apple-orange: #ff9500;
+  --apple-orange-light: #fff3d4;
+  --apple-red: #ff3b30;
+  --apple-red-light: #ffe5e3;
+  --apple-gray: #8e8e93;
+  --apple-gray-light: #f2f2f7;
+
+  /* 背景层 */
+  --bg-primary: #f5f5f7;
+  --bg-card: rgba(255, 255, 255, 0.72);
+  --bg-card-solid: #ffffff;
+  --bg-sidebar: rgba(255, 255, 255, 0.85);
+  --bg-header: rgba(255, 255, 255, 0.75);
+
+  /* 磨砂玻璃 */
+  --glass-blur: 20px;
+  --glass-shadow: 0 2px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --glass-border: rgba(0, 0, 0, 0.06);
+
+  /* 文字 */
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --text-tertiary: #a1a1a6;
+
+  /* 间距 */
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+
+  /* 过渡 */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.15s var(--ease-apple);
+  --transition-base: 0.25s var(--ease-apple);
+  --transition-spring: 0.4s var(--ease-spring);
+}
+
+/* ================================================
+   通用磨砂玻璃卡片
+   ================================================ */
+.apple-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: transform var(--transition-spring), box-shadow var(--transition-base);
+}
+
+.apple-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* ================================================
+   状态指示器
+   ================================================ */
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot.online    { background: var(--apple-green); box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.2); }
+.status-dot.charging  { background: var(--apple-blue);  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2); }
+.status-dot.fault     { background: var(--apple-red);  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2); animation: pulse-red 2s infinite; }
+.status-dot.offline   { background: var(--apple-gray); }
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(255, 59, 48, 0.08); }
+}
+
+/* 状态标签 */
+.apple-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.apple-tag.online    { background: var(--apple-green-light); color: #1a7a2e; }
+.apple-tag.charging  { background: var(--apple-blue-light);  color: #005bb5; }
+.apple-tag.fault    { background: var(--apple-red-light);   color: #c22b1e; }
+.apple-tag.offline  { background: var(--apple-gray-light);  color: var(--apple-gray); }
+
+/* ================================================
+   风险等级
+   ================================================ */
+.risk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.risk-tag.healthy   { background: #e8f9e8; color: #1a8a1a; }
+.risk-tag.observe   { background: #e8f0ff; color: #0050b3; }
+.risk-tag.protect   { background: #fff8e1; color: #b35c00; }
+.risk-tag.emergency { background: #ffebe8; color: #c22b1e; font-weight: 700; animation: emergency-pulse 1.5s infinite; }
+
+@keyframes emergency-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.7; }
+}
+
+/* ================================================
+   页面头部
+   ================================================ */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* ================================================
+   Element Plus 覆盖样式
+   ================================================ */
+
+/* 按钮 */
+.el-button--primary {
+  --el-button-bg-color: var(--apple-blue) !important;
+  --el-button-border-color: var(--apple-blue) !important;
+  --el-button-hover-bg-color: var(--apple-blue-hover) !important;
+  --el-button-hover-border-color: var(--apple-blue-hover) !important;
+  --el-button-border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  transition: all var(--transition-fast) !important;
+  letter-spacing: 0.01em;
+}
+
+.el-button {
+  --el-border-radius: var(--radius-sm) !important;
+  font-weight: 500 !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.el-button:not(.is-link):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 输入框 */
+.el-input__wrapper {
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08) inset !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset !important;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 2px var(--apple-blue) inset !important;
+}
+
+/* 表单 */
+.el-form-item__label {
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+}
+
+/* 表格 */
+.el-table {
+  --el-table-border-color: rgba(0, 0, 0, 0.05) !important;
+  --el-table-header-bg-color: var(--apple-gray-light) !important;
+  --el-table-row-hover-bg-color: rgba(0, 113, 227, 0.04) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-secondary) !important;
+}
+
+/* 弹窗 */
+.el-dialog {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+}
+
+.el-dialog__header {
+  padding: 20px 24px 16px !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.el-dialog__title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  color: var(--text-primary) !important;
+}
+
+/* 分页 */
+.el-pagination {
+  --el-pagination-border-radius: var(--radius-sm) !important;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* 选中文字 */
+::selection {
+  background: rgba(0, 113, 227, 0.2);
+  color: var(--text-primary);
+}
+
+/* ================================================
+   数字动画
+   ================================================ */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ================================================
+   响应式
+   ================================================ */
+@media (max-width: 768px) {
+  .apple-card {
+    border-radius: var(--radius-md);
+  }
+  .page-header h2 {
+    font-size: 22px;
+  }
+}

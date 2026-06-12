@@ -1,0 +1,284 @@
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+boot.
+Flash Init Fail! ret = 0x80001341
+verify_public_rootkey secure verify disable!
+verify_params_key_area secure verify disable!
+verify_params_area_info secure verify disable!
+verify_image_key_area secure verify disable!
+verify_image_code_info secure verify disable!
+SSB Uart Init Succ!
+SSB Flash Init Succ!
+verify_image_key_area secure verify disable!
+verify_image_code_info secure verify disable!
+Flashboot Uart Init Succ!
+Flashboot Malloc Init Succ!
+Flash Init Succ!
+No need to fix SR!
+io level work in hw mode, level[chip]:0x33
+flashboot version : 1.10.102
+[UPG] upgrade init OK!
+No need to upgrade...
+flash_encrypt disable.
+verify_image_key_area secure verify disable!
+verify_image_code_info secure verify disable!
+APP|dbg uart init ok.
+[UPG] upgrade init OK!
+APP|init_sle_mac, mac_addr:0x50,0x65,0x 7,0xba,0x**,0x**,
+APP|init_dev_addr, mac_addr:0x50,0x65,0x 7,0xb1,0x**,0x**,
+xo_trim_temp_comp val:0 0
+los_at_plt_cmd_register EXCUTE
+cpu 0 entering scheduler
+APP|btc open
+device_main_init: 0!
+===hal_initialize_phy===226===
+device_module_init:: succ!
+cali_set_cali_mask:old[0x0] -> new[0x1fa2]
+
+fe_rf_initialize
+cali_offline_cali_entry enter
+cali_set_cali_done_flag:old[0x0] -> new[0x1]
+
+rf cali OK. time cost:22, ret:0
+[CG-WS63] [LED] init done: BLUE=GP11 YELLOW=GP12 ORANGE=GP10 RED=GP9
+[CG-WS63] [RELAY] init done: SET=GP14 RST=GP13
+[CG-WS63] [WiFi] driver ready
+drv_soc_ioctl ioctl_cmd->cmd=7.
+drv_soc_ioctl ioctl_cmd->cmd=9.
+drv_soc_ioctl ioctl_cmd->cmd=17.
+drv_soc_ioctl ioctl_cmd->cmd=13.
+drv_soc_ioctl ioctl_cmd->cmd=35.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=2.
+drv_soc_ioctl ioctl_cmd->cmd=41.
+drv_soc_ioctl ioctl_cmd->cmd=14.
+hmac_single_hal_device_scan_complete:vap[1] time[761] chan_cnt[13] chan_0[1] back[0] event[6] mode[0]
+Scan::vap[1] find bss_num[7] in regdomain, other bss_num[0]
+Srv:548:receive event = 1
+Srv:1724:sta_scan_results cnt 7
+Srv:find ssid[校不出来园网] auth type[3] pairwise[1] ft_flag[0]
+drv_soc_ioctl ioctl_cmd->cmd=47.
+drv_soc_ioctl ioctl_cmd->cmd=47.
+drv_soc_ioctl ioctl_cmd->cmd=47.
+drv_soc_ioctl ioctl_cmd->cmd=16.
+drv_soc_ioctl ioctl_cmd->cmd=47.
+drv_soc_ioctl ioctl_cmd->cmd=6.
+drv_soc_ioctl ioctl_cmd->cmd=5.
+drv_soc_ioctl ioctl_cmd->cmd=6.
+drv_soc_ioctl ioctl_cmd->cmd=6.
+drv_soc_ioctl ioctl_cmd->cmd=5.
+drv_soc_ioctl ioctl_cmd->cmd=1.
+drv_soc_ioctl ioctl_cmd->cmd=3.
+drv_soc_ioctl ioctl_cmd->cmd=1.
++NOTICE:CONNECTED
+drv_soc_ioctl ioctl_cmd->cmd=6.
+Srv:548:receive event = 2
+[CG-WS63] [WiFi] connected, IP=192.168.1.103
+[CG-WS63] WiFi ready
+xo update temp:4,diff:0,xo:0x3083c
+[SLE Client] try enable.
+[ACore] sle enable cbk in, result:0
+sle enable: 0.
+sle enable
+[CG-WS63] SLE client init done, waiting for BS21...
+[CG-WS63] charging context initialized
+[CG-WS63] [NV] loaded: old_soc=75% elapsed=102s
+[CG-WS63] [HTTP] WiFi ready (waited 100ms), starting server
+[CG-WS63] [HTTP] listening on port 8080
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+Output illegal string! vsnprintf_s failed!
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [NV] SOC drop 0% (<=10%), 8h timer inherited=102s
+[CG-WS63] [NV] saved: soc=75% elapsed=102s
+[CG-WS63] [STAGE] data ready (6 samples), entering POWER_ON
+[CG-WS63] [RELAY] SET pulse START: GP14=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [STAGE] POWER_ON: relay SET pulse 1s
+[CG-WS63] [STAGE] UNKNOWN -> POWER_ON, protection window 30s
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+APP|[SYS INFO] mem: used:144908, free:257848; log: drop/all[0/0], at_recv 0.
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[SLE Client] try enable.
+[SLE Client] sle enbale fail !
+[adv_report] event_type: 0x03, addr_type: 0x0000, addr: 00:**:**:**:00:00
+[adv_report] data length: 6, data: 0x01 0x02 0x01 0x02 0x02 0x00
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [RELAY] SET pulse END after 3000ms
+[CG-WS63] [STAGE] QUICK_CHECK init: relay RST pulse 100ms
+[CG-WS63] [STAGE] POWER_ON -> QUICK_CHECK, protection window 30s
+[CG-WS63] [RELAY] RST pulse START: GP13=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [QUICK_CHECK] phase 1: RST pulse via relay_pulse_rst()
+[CG-WS63] [RELAY] SET pulse START: GP14=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[sle uart client] sle uart scan data :
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[sle uart client] sle uart scan data :
+[adv_report] event_type: 0x0b, addr_type: 0x0000, addr: 00:**:**:**:00:00
+[adv_report] data length: 20, data: 0x0c 0x02 0x0a 0x10 0x0b 0x73
+[sle uart client] sle uart scan data :
+sle_uart_server??
+[Connected]
+addr:00:**:**:**:00:00, conn_id:00
+[sle uart client] conn state changed disc_reason:0x0
+[sle uart client] SLE_ACB_STATE_CONNECTED
+[sle uart client] sle_low_latency_rx_enable 
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[sle uart client] pair complete conn_id:0, addr:00***0000
+ssapc exchange info, conn_id:0, err_code:0
+[sle uart client] exchange_info_cbk,pair complete client id:0 status:0
+[sle uart client] exchange mtu, mtu size: 520, version: 1.
+[CG-WS63] [RELAY] SET pulse END after 3000ms
+[CG-WS63] [QUICK_CHECK] phase 2: RST pulse END, checking relay weld
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+discovery character cbk in
+discovery character cbk complete in
+[sle uart client] sle_uart_client_sample_find_property_cbk, client id: 0, conn id: 0, operate ind: 9, descriptors count: 1 status:0 property->handle 17
+[sle uart client] sle_uart_client_sample_find_structure_cmp_cbk,client id:0 status:0 type:3 uuid len:0 
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [MQTT] connecting...
+[CG-WS63] [MQTT] connected to IoTDA
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [QUICK_CHECK] relay OK (inject mode)
+[CG-WS63] [QUICK_CHECK] all checks passed, SET pulse via relay_pulse_set()
+[CG-WS63] [RELAY] SET pulse START: GP14=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+APP|[SYS INFO] mem: used:154904, free:247852; log: drop/all[0/0], at_recv 0.
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [RELAY] SET pulse END after 3000ms
+[CG-WS63] [QUICK_CHECK] relay re-closed, -> FULL_CHECK
+[CG-WS63] [STAGE] FULL_CHECK init: opening relay, 5 checks pending
+[CG-WS63] [STAGE] QUICK_CHECK -> FULL_CHECK, protection window 30s
+[CG-WS63] [RELAY] RST pulse START: GP13=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [FULL_CHECK] phase 1: opening relay...
+[CG-WS63] [RELAY] SET pulse START: GP14=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [RELAY] SET pulse END after 3000ms
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [FULL_CHECK] phase 2: relay open, running 5 checks
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+APP|[SYS INFO] mem: used:155752, free:247004; log: drop/all[0/0], at_recv 0.
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [SLE] HB seq=116 ts=476310000 sim=0
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [FULL_CHECK] �?all 5 checks passed, closing relay �?PRECHARGE
+[CG-WS63] [RELAY] SET pulse START: GP14=HIGH (ret=0, readback=HIGH)
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [RELAY] SET pulse END after 3000ms
+[CG-WS63] [STAGE] FULL_CHECK -> PRECHARGE, protection window 30s
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [STAGE] PRECHARGE done, -> CC
+[CG-WS63] [STAGE] PRECHARGE -> CC, protection window 30s
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+APP|[SYS INFO] mem: used:155568, free:247188; log: drop/all[0/0], at_recv 0.
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!
+[CG-WS63] [HTTP] REQ(384 bytes): [GET /status HTTP/1.1]
+[CG-WS63] [RUNNING] stage=lv0:NORMAL risk=NORMAL(0) led=BLUE_ON reason=normal
+[CG-WS63] [HTTP] REQ(450 bytes): [OPTIONS /inject HTTP/1.1]
+[CG-WS63] [HTTP] REQ(624 bytes): [POST /inject HTTP/1.1]
+[CG-WS63] [HTTP] time_scale=1 obs=300 prot=450 emrg=30 cc_enh=18000 prot_off=1200 (ticks)
+[CG-WS63] [HTTP] temp_jump_protect=1
+Output illegal string! vsnprintf_s failed!

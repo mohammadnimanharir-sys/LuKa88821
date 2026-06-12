@@ -1,0 +1,517 @@
+BMS MODBUS 协议
+寄存器说明与数据速查文档
+RS485/UART · Rev.1.0 · 202202    整理：星闪智护项目组
+0. 串口通信参数
+参数
+数值
+波特率
+9600 bps
+校验位
+NONE（无校验）
+数据位
+8 bit
+停止位
+1 bit
+协议格式
+Modbus RTU
+默认设备地址
+0x0B（十进制 11）
+CRC 校验
+CRC-16/MODBUS（x16+x15+x2+1）
+功能码（读）
+0x03（Read Holding Registers）
+功能码（写）
+0x10（Write Multiple Registers）
+1. 主要数据寄存器（0x0400 区段）
+32位数据由相邻两个16位寄存器（_L 低位 + _H 高位）拼合，例如：Current = Current_H&lt;&lt;16 | Current_L
+地址
+变量名
+含义
+单位
+数据类型
+备注
+0x0400~0x0401
+Current
+实时电流
+mA
+long（32位有符号）
+正值=充电，负值=放电
+0x0402~0x0403
+RemainingCapacity
+剩余容量（SOC基准）
+mAh
+unsigned long
+当前电量
+0x0404~0x0405
+FullChargeCapacity
+满充容量
+mAh
+unsigned long
+随老化下降
+0x0406~0x0407
+Charge Current
+充电电流限值
+mA
+—
+BMS允许最大充电电流
+0x0408~0x0409
+ChargingVoltage
+充电电压限值
+mV
+—
+BMS允许最高充电电压
+0x040A~0x040B
+PACK Voltage
+电池包总电压
+mV
+unsigned long
+整包端电压 ⭐常用
+0x040C~0x040D
+BatteryVoltage
+电芯串联总压
+mV
+unsigned short
+0x040E
+Cycle_Count
+循环次数（%）
+%
+unsigned short
+字段命名含歧义，实测注意
+0x040F
+AverageTimeToEmpty
+剩余放电时间
+min
+unsigned short
+当前放电速率下可用时长
+0x0410
+AverageTimeToFull
+充满剩余时间
+min
+unsigned short
+当前充电速率下充满时长
+0x0411
+SOC
+荷电状态
+%
+unsigned short
+剩余电量百分比 ⭐最重要
+0x0412
+SOH
+健康状态
+%
+—
+电池老化程度 ⭐重要
+0x0413
+BatteryStatus
+电池运行状态
+HEX
+2 Byte
+见状态位说明（附录A）
+0x0415
+BatteryAlarm
+告警状态
+HEX
+2 Byte
+过流/过压/过温等，见附录B
+0x0416
+BatterySafety
+保护触发状态
+HEX
+2 Byte
+见附录C
+2. 单体电压寄存器（0x0800 区段）
+每个寄存器对应一节电芯，地址依次递增。读取全部电芯电压可用批量读，节省通信次数。
+地址
+变量名
+含义
+单位
+备注
+0x0800
+Voltage Max
+最高单体电压
+mV
+最高的那节
+0x0801
+Voltage Min
+最低单体电压
+mV
+最低的那节，压差=Max-Min
+0x0802
+Voltage 1
+第1节电芯电压
+mV
+0x0803
+Voltage 2
+第2节电芯电压
+mV
+0x0804
+Voltage 3
+第3节电芯电压
+mV
+0x0805
+Voltage 4
+第4节电芯电压
+mV
+0x0806
+Voltage 5
+第5节电芯电压
+mV
+0x0807
+Voltage 6
+第6节电芯电压
+mV
+0x0808
+Voltage 7
+第7节电芯电压
+mV
+0x0809
+Voltage 8
+第8节电芯电压
+mV
+0x080A
+Voltage 9
+第9节电芯电压
+mV
+0x080B
+Voltage 10
+第10节电芯电压
+mV
+以此类推，地址递增
+3. 温度寄存器（0x0C00 区段）
+温度换算：°C = (原始值 - 2731) / 10    单位分辨率 0.1°C
+地址
+变量名
+含义
+单位
+备注
+0x0C00
+Temp MAX
+最高温度
+K
+温度最高的探头
+0x0C01
+Temp MIN
+最低温度
+K
+温度最低的探头
+0x0C02
+MOSFET Temper
+MOS管温度
+K
+⭐监控功率管发热，直接相关
+0x0C03
+Temper 1
+温度探头1
+K
+0x0C04
+Temper 2
+温度探头2
+K
+0x0C05~...
+Temper N
+温度探头N
+K
+以此类推，地址递增
+4. AFE 状态与均衡寄存器（0x1000 区段）
+地址
+变量名
+含义
+数据类型
+备注
+0x1000
+AFE Status
+AFE芯片运行状态
+HEX 2Byte
+充放电MOS状态、充电器检测等，见附录D
+0x1001
+AFE Safety
+AFE保护触发标志
+HEX 2Byte
+过压/短路/欠压/过流/过温等，见附录E
+0x1002
+BALAN1+BALAN2
+均衡状态（串1~16）
+HEX 2Byte
+每Bit对应一节，1=均衡中
+0x1003
+BALAN3+BALAN4
+均衡状态（串17~32）
+HEX 2Byte
+以此类推，最多24串
+5. 写命令 / 主动控制（功能码 0x10）
+写入地址均为 0xFC00，通过子命令码区分操作，使用功能码 0x10（Write Multiple Registers）。
+写入地址
+子命令码
+功能
+功能码
+备注
+0xFC00
+0x0020
+充电MOS开关（切换）
+0x10
+切换充电通路状态
+0xFC00
+0x0030
+充电MOS关
+0x10
+强制关断充电通路
+0xFC00
+0x0031
+充电MOS开
+0x10
+强制打开充电通路
+0xFC00
+0x0021
+放电MOS开关（切换）
+0x10
+切换放电通路状态
+0xFC00
+0x0032
+放电MOS关
+0x10
+强制关断放电通路
+0xFC00
+0x0033
+放电MOS开
+0x10
+强制打开放电通路
+0xFC00
+0x0041
+BMS重启
+0x10
+复位整个BMS
+0x0000
+—
+BMS ID读取
+0x11
+12个字节，只读
+6. 项目快查表（★推荐优先读取项）
+针对「星闪智护」充电插座项目整理，包含最常用监控量与控制点。
+数据项
+寄存器地址
+单位
+用途说明
+实时电流
+0x0400~0x0401
+mA
+判断充放电方向和大小
+PACK总电压
+0x040A~0x040B
+mV
+监控电池包整体电压
+SOC剩余电量
+0x0411
+%
+⭐最重要，显示剩余电量
+SOH健康状态
+0x0412
+%
+电池老化程度评估
+MOS管温度
+0x0C02
+K→°C
+监控功率管发热，=(值-2731)/10
+最高/最低单体电压
+0x0800/0x0801
+mV
+电芯一致性监控
+单体电压1~N
+0x0802~...
+mV
+逐节监控，判断哪节偏差大
+充放电告警
+0x0415
+HEX
+过流/过压/过温触发标志
+充电MOS状态
+0x1000 Bit0
+—
+判断充电通路是否导通
+放电MOS状态
+0x1000 Bit1
+—
+判断放电通路是否导通
+控制放电MOS开
+写0xFC00→0x0033
+—
+主动控制继电器/放电通路
+控制充电MOS关
+写0xFC00→0x0030
+—
+充电保护动作
+附录 A：BatteryStatus 状态位说明（地址 0x0413）
+位
+标志名
+含义
+Bit0
+CF
+容量自修正学习进行中
+Bit1
+CC
+循环计数
+Bit2
+IR
+内阻更新中
+Bit3
+FD
+电池放空（Full Discharge）
+Bit4
+FC
+电池充满（Full Charge）
+Bit5
+Sleep
+休眠/内阻计算成功
+Bit6
+INIT
+AFE数据读取初始化
+Bit7
+RTA
+剩余时间计算激活
+Bit8
+COCV
+OCV容量修正
+Bit9
+LED
+LED容量指示开启
+Bit10
+WCS_KEY
+弱电开关（1=ON，0=OFF）
+Bit12
+CAL_EN
+校准使能
+Bit13
+CC_Offset
+CC偏移量校准
+Bit14
+HEAT
+通讯数据读取中
+Bit15
+ACT
+程序激活
+附录 B：BatteryAlarm 告警位说明（地址 0x0415）
+BatterySafety（0x0416）与 BatteryAlarm 定义相同，为双重保护层。
+位
+标志名
+含义
+Bit0
+CUV
+单节电池欠压
+Bit1
+OCD
+放电过流
+Bit2
+SCD
+电池短路
+Bit3
+DSG_OT
+放电过温保护
+Bit4
+RCA
+剩余容量保护
+Bit5
+DSG_UT
+放电低温保护
+Bit8
+COV
+单节电池过压
+Bit9
+OCC
+充电过流
+Bit10
+CHG_OT
+充电过温保护
+Bit11
+CHG_UT
+充电低温保护
+附录 D：AFE Status 状态位说明（地址 0x1000）
+位
+标志名
+含义
+Bit0
+CHG_FET
+充电MOS状态（1=导通）
+Bit1
+DSG_FET
+放电MOS状态（1=导通）
+Bit2
+PCHG_FET
+预充MOS状态
+Bit3
+ALARM
+中断信号
+Bit4
+VFLG
+电压中断标志
+Bit5
+TFLG
+温度中断标志
+Bit6
+CFLG
+电流中断标志
+Bit7
+LOAD
+负载检测（1=有负载）
+Bit8
+CHGR
+充电器检测（1=已接充电器）
+Bit9
+DSGING
+放电状态中
+Bit10
+CHGING
+充电状态中
+Bit11
+TWI
+通讯状态
+Bit12
+AFE_WDT
+看门狗状态
+Bit13
+CBEN
+均衡已开启
+Bit15
+SLEEP
+休眠模式
+附录 E：AFE Safety 保护位说明（地址 0x1001）
+位
+标志名
+含义
+Bit0
+COV
+过压保护
+Bit1
+SCD
+短路保护
+Bit2
+UV
+欠压保护
+Bit3
+OCC
+充电过流保护
+Bit4
+ODC1
+放电过流1保护
+Bit5
+ODC2
+放电过流2保护
+Bit6
+UTD
+放电低温保护
+Bit7
+OTD
+放电高温保护
+Bit8
+UTC
+充电低温保护
+Bit9
+OTC
+充电高温保护
+附录 F：通信报文示例
+F.1 批量读取（读13个寄存器，从0x0400起）
+发送：  0B  03  04 00  00 0D  85 95
+接收：  0B  03  1A  [26字节数据...]  89 19
+字节说明：0B=设备地址  03=功能码  04 00=起始地址  00 0D=读13个寄存器  85 95=CRC16
+F.2 读单个寄存器（Voltage Max，地址 0x0800）
+发送：  0B  03  08 00  00 01  86 C0
+接收：  0B  03  02  0C 9D  E4 EC
+解析：0x0C9D = 3229（十进制）→ 3229 mV = 3.229 V

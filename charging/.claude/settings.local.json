@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(python run.py)",
+      "Bash(pip install *)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(python -c \"import os; print\\(repr\\(os.environ.get\\('WERKZEUG_RUN_MAIN'\\)\\)\\)\")",
+      "Bash(python -c \"from proton import SSLDomain; from proton.handlers import MessagingHandler; from proton.reactor import Container; print\\('proton OK'\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(python -m flask db migrate -m \"expand charging_data fields\")",
+      "Bash(python -m flask db upgrade)",
+      "Bash(pip show *)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\({k:v for k,v in d.items\\(\\) if k in ['vueVersion','name','appid']}, indent=2\\)\\)\")",
+      "Bash(npm install *)",
+      "Bash(grep -E \"\\\\.py$\")"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+"id","device_id","user_id","battery_name","brand","capacity","charge_count","total_duration","avg_resistance","alert_count","health_score","resistance_score","temp_score","cycle_score","alert_score","need_replace","last_scored_at","created_at","updated_at"
+1,1,2,电池-_002,通用型,,0,0,0.0,0,100.0,100.0,100.0,100.0,100.0,0,"2026-04-21 14:27:06","2026-04-21 07:10:32","2026-04-21 14:27:06"
